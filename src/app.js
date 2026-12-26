@@ -137,11 +137,6 @@ class MarkdownEditor {
     this.updateMaximizeIcon();
     this.updateWordCount();
     this._initSelectionCountListener(); // issue #119：预览区选中字数（编辑器路径走 cursorActivity）
-    // 多窗口：分离窗口不自动检查更新（反目标：每个分离窗口 5s 后各弹一份更新框）；
-    // 菜单手动「检查更新」保留（installUpdate 已拒分离窗口执行）。
-    if (!(window.__tizumarkBoot && window.__tizumarkBoot.detached)) {
-      setTimeout(() => this.checkUpdate(false), 5000);
-    }
     this.updateSideButtons();
     this.initBackendHealth();
     this.applyLanguage();
